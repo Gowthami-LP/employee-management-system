@@ -1,0 +1,10 @@
+SELECT * FROM employees WHERE salary > 50000;
+SELECT * FROM employees WHERE salary > 40000 AND is_active = TRUE;
+SELECT * FROM employees WHERE department_id = 1 OR department_id = 2;
+SELECT * FROM employees WHERE NOT is_active;
+SELECT * FROM employees WHERE department_id IN (1, 2, 3);
+SELECT * FROM employees WHERE salary BETWEEN 30000 AND 70000;
+SELECT * FROM employees WHERE name LIKE 'A%';
+SELECT * FROM employees ORDER BY salary DESC;
+SELECT DISTINCT department_id FROM employees;
+SELECT * FROM employees ORDER BY id LIMIT 5;
