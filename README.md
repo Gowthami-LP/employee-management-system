@@ -103,6 +103,17 @@ Tests use an isolated in-memory SQLite database so they do not modify your Postg
 - `GET /reports/salary-categories`
 - `GET /reports/departments-without-employees`
 
+
+### SQL Views Practice
+
+- Created views using CREATE VIEW and CREATE OR REPLACE VIEW.
+- Retrieved data using SELECT queries from views.
+- Used JOIN operations inside views.
+- Created department summaries using COUNT, AVG, and SUM.
+- Applied WHERE and ORDER BY conditions on views.
+- Practiced renaming views using ALTER VIEW.
+- Practiced removing views using DROP VIEW.
+
 ## Important notes
 
 - This is a learning starter project, not a production-hardened HR system.
