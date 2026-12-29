@@ -1,18 +1,15 @@
-
 """Main entry point for the Employee Management System API."""
 
 import logging
 
 from fastapi import FastAPI
 
-from app import models
 from app.database.base import Base
 from app.database.connection import engine
 from app.logging_config import configure_logging
 from app.routers import business, departments, employees
 
-
-# Configure logging before handling application requests.
+# Configure centralized application logging.
 configure_logging()
 
 logger = logging.getLogger(__name__)
@@ -20,17 +17,32 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="Employee Management System",
     version="1.0.0",
-    description=(
-        "Learning project demonstrating SQL concepts "
-        "through FastAPI and PostgreSQL."
-    ),
+    description=("Learning project demonstrating SQL concepts through FastAPI and PostgreSQL."),
 )
 
 
-# Create missing database tables for this learning project.
-# Use Alembic migrations for production applications.
-Base.metadata.create_all(bind=engine)
+def initialize_database() -> None:
+    """
+    Initialize database tables required by the application.
 
+    Creates missing tables using SQLAlchemy metadata.
+
+    Raises:
+        Exception: If database table initialization fails.
+    """
+    try:
+        Base.metadata.create_all(bind=engine)
+        logger.info("Database tables initialized successfully.")
+
+    except Exception:
+        logger.exception("Failed to initialize database tables.")
+        raise
+
+
+# Initialize database tables during application startup.
+initialize_database()
+
+# Register application routers.
 app.include_router(employees.router)
 app.include_router(departments.router)
 app.include_router(business.router)
