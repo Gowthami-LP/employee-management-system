@@ -1,4 +1,3 @@
-
 """
 Task 2: Exception Handling with Different Data Types
 
@@ -82,11 +81,7 @@ try:
     # We are trying to access the "salary" key.
     # Since this key does not exist, Python raises KeyError.
 
-    employee = {
-        "name": "Rahul",
-        "age": 28,
-        "department": "IT"
-    }
+    employee = {"name": "Rahul", "age": 28, "department": "IT"}
 
     print(employee["salary"])
 
@@ -239,5 +234,3 @@ except TypeError as error:
 # Therefore, the program continues executing.
 
 print("\nAll data type exception examples completed.")
-
-    

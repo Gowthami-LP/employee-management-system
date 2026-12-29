@@ -1,4 +1,3 @@
-
 """
 Task 3: Exception Handling in Type Conversion
 
@@ -165,4 +164,3 @@ except TypeError as error:
 # Valid conversions execute successfully.
 
 print("\nAll type conversion examples completed.")
-
